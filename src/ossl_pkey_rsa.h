@@ -12,7 +12,7 @@ void Init_ossl_rsa(mrb_state *mrb);
   static mrb_value ossl_##_keytype##_get_##_name(mrb_state *mrb, mrb_value self)                    \
   {                                                                                                \
     _type *obj;                                                                                    \
-    BIGNUM *bn;                                                                                    \
+    const BIGNUM *bn;                                                                              \
                                                                                                    \
     Get##_type(self, obj);                                                                         \
     _get;                                                                                          \
