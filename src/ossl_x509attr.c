@@ -58,7 +58,7 @@ static VALUE ossl_x509attr_set_value(mrb_state *mrb, VALUE self)
 
   if (asn1_tag != V_ASN1_SET)
     mrb_raise(mrb, eASN1Error, "argument must be ASN1::Set");
-  if (!mrb_type(asn1_value) == MRB_TT_ARRAY)
+  if (mrb_type(asn1_value) != MRB_TT_ARRAY)
     mrb_raise(mrb, eASN1Error, "ASN1::Set has non-array value");
 
   GetX509Attr(self, attr);
@@ -118,8 +118,16 @@ static VALUE ossl_x509attr_get_oid(mrb_state *mrb, VALUE self)
 
   GetX509Attr(self, attr);
   oid = X509_ATTRIBUTE_get0_object(attr);
-  if ((nid = OBJ_obj2nid(oid)) != NID_undef)
+  if ((nid = OBJ_obj2nid(oid)) != NID_undef) {
     ret = mrb_str_new_cstr(mrb, OBJ_nid2sn(nid));
+  } else {
+    if (!(out = BIO_new(BIO_s_mem())))
+      mrb_raise(mrb, eX509AttrError, NULL);
+    i2a_ASN1_OBJECT(out, oid);
+    ret = ossl_membio2str(mrb, out);
+  }
+
+  return ret;
 }
 
 void Init_ossl_x509attr(mrb_state *mrb)

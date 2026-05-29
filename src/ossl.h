@@ -16,6 +16,7 @@
 #include "mruby/string.h"
 #include "mruby/variable.h"
 #include <stdbool.h>
+#include <stdint.h>
 #include <string.h>
 
 extern struct RClass *mOSSL;
@@ -25,7 +26,7 @@ extern struct RClass *mOSSL;
 mrb_value ossl_to_der_if_possible(mrb_state *mrb, mrb_value obj);
 mrb_value ossl_to_der(mrb_state *mrb, mrb_value obj);
 mrb_value ossl_buf2str(mrb_state *mrb, char *buf, int len);
-mrb_value ossl_fetch_error();
+mrb_value ossl_fetch_error(mrb_state *mrb);
 
 int ossl_pem_passwd_cb(char *buf, int max_len, int flag, void *pwd);
 
