@@ -3,7 +3,7 @@ require 'fileutils'
 MRuby::Gem::Specification.new('mruby-acme-client') do |spec|
   spec.license = 'MIT'
   spec.authors = 'pyama86'
-  spec.add_dependency 'mruby-polarssl', github: 'pyama86/mruby-polarssl', branch: 'disable-base64'
+  spec.add_dependency 'mruby-polarssl', github: 'myokoo/mruby-polarssl', branch: 'master'
   spec.add_dependency 'mruby-io'
   spec.add_dependency 'mruby-json'
   spec.add_dependency 'mruby-process'
