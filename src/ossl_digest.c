@@ -94,6 +94,7 @@ mrb_value mrb_ossl_digest_sha256_init(mrb_state *mrb, mrb_value self)
 
   ctx = ctx_new(mrb);
   SetDigest(self, ctx);
+  return self;
 }
 
 void Init_ossl_digest(mrb_state *mrb)
